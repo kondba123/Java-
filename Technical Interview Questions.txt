@@ -1,0 +1,210 @@
+
+E-commerce Platform API
+Description: Build a RESTful API that powers an e-commerce platform. The API should handle user registration, 
+authentication, product listings, order processing, payment gateway integration, and inventory management.
+Technologies: Node.js with Express or Django, PostgreSQL or MongoDB, JWT for authentication, Redis for caching, and Stripe API for payment integration.
+Features:
+User authentication (login/signup) with JWT tokens
+CRUD operations for products, categories, and reviews
+Order management (cart, checkout, tracking)
+Payment gateway integration (Stripe/PayPal)
+Admin panel for managing products and orders
+Skills: API development, authentication, working with databases, payments, and handling large amounts of user data.
+
+
+
+Responsibilities:
+
+API Development: Design and implement the core backend logic for the platform, including routes for user authentication, product management, order processing,payment integration and database management 
+User Authentication: Implement JWT-based authentication for user sign-up, login, and token management, ensuring secure access to user data and operations.
+CRUD Operations: Develop and maintain functionality for creating, reading, updating, and deleting products, categories, and reviews.
+Order Management: Create routes and logic to handle cart management, order creation, and order tracking, with proper validation.
+Payment Integration: Integrate payment gateways (Stripe/PayPal) to handle secure payments during checkout.
+Admin Panel: Develop an admin panel interface that allows authorized users to manage product listings, view orders, and track inventory.
+Database Management: Implement PostgreSQL or MongoDB to store user, product, order, and payment data, ensuring data integrity and consistency.
+
+
+
+
+Q.Tell me about your self?
+My name is Ambhore Kondba Panditrao 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+================================================================================================
+
+What is your Stength?
+-I think one of my greatest strengths is that I am a great team
+ player. I am also a self-motivated and quick learning individual.
+ Whatever task that I set to do, I always give my best and complete it
+ on the time.
+-I thing my stronest strenght is i believe in my confidence,whatever 
+ i want to do any work finishedwith confidence.
+
+
+====================================================================================================
+Q.What is your Weakness?
+-My weakness would be that I am learning
+ to master people skills while meeting new individuals. I get nervous
+ while talking to new people. I have been working on this for quite a
+ long time and I can say with utmost confidence that I have come a
+ long way."
+
+-Weakness: "I feel less confident when presenting technical topics to a large audience."
+-Improvement: "To overcome this, I’ve started participating in team meetings and presenting
+ small modules, which has gradually improved my confidence."
+==============================================================================================
+Q.Why are you interested in this job?
+
+-I’m excited about this position because it allows me to leverage my expertise in Java
+ development while contributing to innovative projects. I’ve always enjoyed building 
+ scalable applications, and this role offers the opportunity to work on complex systems 
+ that align with my passion for solving challenging problems.
+
+-"I’m interested in this job because it offers an exciting opportunity to apply my Java 
+ development expertise in a company known for its innovative solutions. I’ve always admired
+ [Company Name] for its commitment to [specific value or mission], and I’m particularly
+ impressed by [specific project or initiative]. This role aligns perfectly with my career 
+ goals of expanding my knowledge in [specific area] and contributing to impactful projects.
+ I’m confident that my skills in [specific skills] and my passion for problem-solving will 
+ allow me to add value to your team."
+============================================================================================
+Q.why should we hired you?
+
+-
+
+-I believe I am a strong candidate for this role because of my solid foundation in core Java,
+ JDBC, Hibernate, Spring Boot, Servlets, JSP, HTML, CSS, and MySQL database. With one year of 
+ professional experience, I have developed and maintained web applications, ensuring high 
+ performance and scalability.
+
+
+-------------------------------------------------------------------------------------------
+-You should hire me as a Java developer because I possess a strong foundation in Java core
+ concepts, extensive experience with relevant frameworks like Spring and Hibernate, a proven 
+ ability to deliver high-quality code, excellent problem-solving skills, a collaborative approach
+ to teamwork, and a passion for staying updated with the latest Java technologies, allowing me to
+ efficiently contribute to your project and adapt to evolving needs.
+-You should hire me because your requirement matches my skills.I believe I can do this role sincerely,
+ and also I am capable of handling such situations under immense pressure.
+-I am a very hard-working, honest person who is always ready to learn new things. So you can hire me.
+===================================================================================================
+Q2.Why do you want to work for our company?
+
+  Why you want to work for our company?
+ I feel that with my current skill sets and my experience in the j
+ domain, the job requirements this role presented are a perfect
+ match for me. I could visualize myself in that role as it aligned with
+ my career aspirations, skills, and expertise. Besides, I have
+ researched your company and found that it has impressive and
+ promising projections which made me excited to be a part of the
+ amazing future. I would take pride in working under the great
+ leadership of this company and I found this place to be a perfect fit
+ for utilizing my expertise along with the promising aspect of
+ personal growth.
+----------------------------------------------------------------------------------------------------
+
+
+- I want to work for our company because I thing it will be helpfull for me to enhance my knowledge
+ practically and its can be good for me to learn how to treat people in professional way.
+----------------------------------------------------------------------------------------
+-I am impressed by your company’s reputation for delivering innovative and high-quality software 
+ solutions. As a Java developer, I am excited about the opportunity to contribute to challenging
+ projects that align with my skills in Java, Spring Boot, Hibernate, and related technologies.
+
+-I appreciate the emphasis your company places on teamwork, professional growth, and staying updated
+ with the latest technologies. I am eager to bring my experience and passion for software development 
+ to your team and help achieve the company’s goals while growing alongside it.
+======================================================================================================
+Q. How do you feel about working nights and weekend?
+-I will finish my work within the time or in working period.But sometime if company needs to work
+ its very urgent to do work at the weekend i will do for acompany.means print end work is very urgent so that 
+ i will be ready to work on it at night or weekend.
+======================================================================================================
+Q.Can you work under pressure?
+-Yes,can work under pressure,working under pressure is nothing but it by challenge in my view, i will
+ understand this is a big opportunity to me.
+-I am eager to learn and adapt to new challenges. I believe I can handle pressure by staying organized, focused,
+ and maintaining a positive mindset. I am confident in my ability to manage tasks effectively and deliver results, 
+ even in demanding situations.
+======================================================================================================
+Q1.Are you Willing to Relocate?
+-Yes of course  I am open to relocating or traveling if it aligns with
+ the role and supports the company’s goals
+-Even it will good opportunity for me to a learn their culture,ideas,something different which will help
+ to explore my knowledge
+====================================================================================================
+Q.What do you look for in a job?
+-I look for opportunity that enable me to grow as professional & help me in serving the organozation.
+-I look for challenges which can bring best out of me and a scope to gain knowledge which enable me to
+ advance in my career path.
+=====================================================================================================
+Q.Where do you see yourself in 5 years from now?
+
+-My first aim is to learn new skill and enhance my personality.Five years down that line,
+ i see myself at senior position.while taking new responsibilty and contributing to grow
+ of a reputed organization like ypurs.
+-"In five years, I see myself continuing to grow professionally, taking on new challenges,
+ and contributing meaningfully to my field. I aim to enhance my skills, take on leadership
+ responsibilities, and make a positive impact on the organization I work with, aligning my
+ personal goals with the company's vision.
+======================================================================================================
+Q.What challenges you faced as a student and how you handled them?
+-Since we only grow when we facing any challenge means i want achieve that challenge so i give value
+ to each challenge in my life,In my college life i am facing more problem in math subject, That subject offet 
+ on my final marks so i had give extra time to spend on it and also give help from teacher and friend
+ and finaly i got 83 marks in that subject.
+=====================================================================================================   
+Q.Why are you looking for a change?
+I have been with my current company for several years, and while I
+have gained valuable experience, I am seeking new challenges and
+opportunities for growth that align with my long-term career goals.
+Your company's innovative projects and commitment to
+professional development caught my attention, and I believe it's the
+right time for me to make a transition and contribute my skills in a
+new environment.
+
+==================================================================================
+
+Q.How would you prioritize multiple urgent tasks?
+ I’d assess deadlines and impact, tackle highpriority tasks first, and communicate with my manager if
+adjustments are needed.
+-First up all i will connect with the manager and disscuse about the high priority work and deadline 
+ and impact so as per instruction of manager i will handle that multiple task on given date.
+
+
+
+
+
+
+
+
+
+

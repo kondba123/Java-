@@ -1,0 +1,1543 @@
+
+Today Agenda(09/01/2025)
+===================================
+1. Download & Install Java Development Kit (JDK)==Go to Oracle JDK Download==Download JDK (Java Development Kit)==Install it on your system
+2. Verify Installation
+ Open the Command Prompt (Windows) or Terminal (Mac/Linux) and type:
+ java -version
+ If Java is installed correctly, you'll see output like:
+ java version "17.0.2"  
+ Java(TM) SE Runtime Environment (build 17.0.2+8)  
+3. Set Up Environment Variables (Windows Only)
+Open System Properties ? Right-click This PC ? Properties ? Advanced system settings
+Click Environment Variables ? Under "System Variables," find Path
+Add your JDK bin folder path (C:\Program Files\Java\jdk-17\bin)
+Step 3: Writing Your First Java Program
+Create a file called HelloWorld.java and write the following code:
+
+// Simple Java Program
+public class HelloWorld {
+    public static void main(String[] args) {
+        System.out.println("Hello, Java!");
+    }
+}
+Step 4: Compile & Run the Program
+Open Command Prompt (or Terminal)
+Navigate to the folder where your file is saved
+Compile the Java program:
+javac HelloWorld.java
+Run the compiled program:
+java HelloWorld
+Output:
+Hello, Java!
+
+
+operator,ternary,control statement(Loop), Literal, iditifier,utility class, concrete collection, java 8 feature lambda stream api functional interface static default method in interface,date api,
+predicate,Optional class,
+==============================================================================================================
+==============================================================================================================
+
+JDK, JVM, JRE, Access Modifier, Constructor,Heap/Stack, Method, Variable, Class Object
+Two dimensional array One dimension array Static block, method,Variable This, super keywords Transients keyboard
+Throws and throw Error Unchecked Exceptions Checked exception Exception handling Try ,catch, finally Garbage collection  
+Data Type Class Dead lock Multithreading Multiprocessing Thread
+================================================================
+1)JDK,JRE,JVM
+-------------
+A) JVM:
+========
+
+-JVM(Java Virtual Machine) runs Java applications as a run-time engine. JVM is the one that calls the main 
+ method present in a Java code. JVM is a part of JRE(Java Runtime Environment).
+-JVMs are available for many hardware and software platforms (i.e. JVM is platform dependent).
+  
+  Java code(.java)---->>Javac(Compiler)---->>Byte code(.class)---->>JVM----->>machine code--->>cpu--->output
+
+ JDK = Development Tools + JRE (Java Runtime Environment) JRE = Libraries for running the application
+ + JVM (Java Virtual Machine) JVM = Only the runtime environment that helps in executing the Java bytecode.
+
+?JVM converts Java code into platform-independent bytecode.
+? ClassLoader loads classes, Execution Engine runs bytecode.
+? JIT Compiler optimizes performance, and Garbage Collector manages memory.
+
+B) JRE:
+========
+
+-java runtime an interpreter/loader java,a compiler(javac),an archive(jar),a document generation(java doc) 
+ and other tool needed for java developer.
+ To Develope applications and applets as well as run them,the  JDK is useful.
+ By using JDK 
+
+ .java source file-->java complier--->.class file---run java program
+
+-to run java applications and applets,simpley downloads the JRE. 
+
+-The Java Runtime Environment (JRE) is a software package that allows Java programs to run on a computer. 
+ It's a layer of software that sits on top of a computer's operating system and provides the resources a 
+ Java program needs to run. 
+-When to Use JRE?
+ If you only need to run Java applications, install JRE.
+ If you want to write and compile Java programs, install JDK (which includes JRE + JVM).
+
+
+JVM=======set of library---------otherfile
+          eg rt.jar file
+
+
+-The JRE is made up of several components, including:
+ Java virtual machine (JVM): Executes Java programs 
+ Java class libraries: A collection of pre-written code modules 
+ Java class loader: Dynamically loads the classes needed to run a Java program.
+-Pre-built libraries like java.lang, java.util, java.io, etc.
+-JRE is an acronym for Java Runtime Environment. It is also written as Java RTE. The Java Runtime Environment is a 
+ set of software tools which are used for developing Java applications. It is used to provide the runtime environment. 
+-It is the implementation of JVM. It physically exists. It contains a set of libraries +
+ other files that JVM uses at runtime.
+
+The implementation of JVM is also actively released by other companies besides Sun Micro Systems.
+
+C) JDK:
+========
+
+
+ JDK stands for Java Development Kit. It is a software development environment used to develop Java 
+ applications and applets. It is a platform-specific software i.e there are separate installers for Windows,
+ Mac, and Unix systems. Java developers can use it on their Windows, macOS, Solaris, and Linux to code and 
+ run Java programs. It contains Java Runtime Environment(JRE) and other development tools like an interpreter, 
+ compiler, archiver, and a document generator. We can possibly install more than one JDK version on the same 
+ computer. 
+ 
+JVM=======set of library------otherfile------developement tools eg. java,javac etc
+          eg rt.jar file
+
+JDK: For development (contain JRE + tools for development)
+JRE: For Junning Java application (contain JVM + library)
+JVM: For executing bytecode(runs java programs).JAVA====.CLASS
+
+
+
+
+
+
+    KEY	                          JDK	                                                                 JRE
+DEFINITION                   JDK(Java Development Kit) is used to develop Java applications. 
+                             JDK also contains numerous development tools like compilers, 
+                             debuggers, etc.               	                                        JRE(Java Runtime Environment) is the implementation of JVM(Java Virtual Machine) 
+                                                                                                        and it is specially designed to execute Java programs.
+FUNCTIONALITY                It is mainly used for the execution of code and its main functionality
+                             is development. 	                                                         It is mainly used for creating an environment for code execution.
+DEPENDENCY OF PLATFORM                                                                            	
+                             It is platform-dependent. 	                                                 It is also platform-dependent like JDK.
+TYPE OF TOOLS	             Since JDK is responsible for the development purpose, therefore it contains 
+                             tools which are required for development and debugging purpose.	         On the other hand, JRE is not responsible for development purposes so it doesn’t
+                                                                                                         contain such tools as the compiler, debugger, etc. Instead, it contains class 
+                                                                                                         libraries and supporting files required for the purpose of execution of the program.
+IMPLEMENTATION 
+OF JDK AND JRE                                                                       	
+                            JDK = JRE + other development tools.	                                         JRE = JVM + other class libraries.
+
+
+
+
+---
+-A Java Developer (Car Manufacturer) writes a Java program (car design).
+ The JDK (Car Factory) compiles the program into bytecode (builds the car).
+ The JRE (Car Engine + Fuel) runs the Java program (makes the car run).
+ The JVM (Engine) converts bytecode into machine code (moves the car).
+
+
+================================================================
+
+Q2.what java why java?
+
+-Java is a high-level, object-oriented programming language developed by Sun Microsystems.
+-Java is widely used for building applications, from desktop applications,web applications,
+ mobile apps, and enterprise-level applications.
+
+Q.Feature of java
+
+1.Features of java is a platform indepent means  "Write Once, Run Anywhere" (WORA).(Platform-Independent)
+2.Java code is compiled into bytecode, which runs on any system that has a Java Virtual Machine (JVM).
+3.Java is based on OOP (Object-Oriented Programming) principles like Encapsulation, Inheritance, Polymorphism, and Abstraction.(Object-Oriented )
+4.Java runs inside the JVM, which prevents direct access to system memory, making it more secure.(Secure)
+5.Java supports multithreading, allowing programs to execute multiple tasks simultaneously.(Multi-threaded)
+6.Java has automatic Garbage Collection to manage memory, preventing memory leaks.(Automatic Memory Managemen)
+7.Java has a vast API (Application Programming Interface) that supports networking, data structures, and file handling.
+8.Java is used in Web Development, Mobile Apps (Android), Enterprise Applications, Game Development, and Cloud Computing.
+
+Q.Working Of Java?
+
+1.Write Code ? .java file
+2.Compile ? Java compiler (javac) converts the code into bytecode (.class file).
+3.Execute ? JVM interprets the bytecode and runs it on different platforms.
+4.Interpreter convert bytecode into machine/native code 
+
+     Feature	              Java	                                                     C++
+     Platform	             Platform-independent	                             Platform-dependent
+    Compilation	             Bytecode (JVM)	                                     Machine code
+    Memory Management	     Automatic (Garbage Collection)	                     Manual (new/delete)
+     Performance	             Slower	                                                 Faster
+    Multiple Inheritance	     No (via interfaces)	                                 Yes
+    Pointers	                     No	                                                         Yes
+    Primary Use Cases	             Web, mobile, enterprise apps	                   Systems, games, embedded apps
+=======================================================================================================================
+3)Data Type:
+============
+-Data type represent which type of data we have used.
+-Data type represent memory size of your variable
+-Data type represent the range of value which are store inside the variable
+
+ int i=23; ==4 bytes
+ int j=111232;  ==4 bytes           
+ float,double=80.50=0.0 ==8 bytes
+
+
+Primitive Data Types (Basic Data) (FIX SIZE)
+Data Type	    Size	Default Value    	Example
+byte	            1 byte	  0	                 byte b = 100;
+short	            2 bytes	  0	                 short s = 5000;
+int	            4 bytes	  0	                 int num = 100000;
+long	            8 bytes	  0L	                 long bigNum = 15000000000L;
+float	            4 bytes	  0.0f	                float pi = 3.14f;
+double	            8 bytes	  0.0d	                double d = 99.99;
+char	            2 bytes	  '\u0000'	        char letter = 'A';
+boolean	            1 bit	  false	                 boolean isJavaFun = true;
+
+
+2. Non-Primitive Data Types (Objects, Arrays) (NOT FIX SIZE)
+   String ? String name = "Java"; === 1 char=2 so ===8 bytes
+   Array ? int[] numbers = {1, 2, 3};= 1 int having 4 bytes==12 bytes so its not fix size
+
+===================================================================================================================================
+===================================================================================================================================
+4)Class:
+----------
+
+-In Java, a class is a blueprint for creating objects.
+-It's not real entity.
+-class does not required  memory because it is blueprint
+ It defines the properties (fields) and behaviors (methods)
+ that the objects created from it will have. Think of a class as a template that outlines 
+ the characteristics and actions of its instances.OR
+
+   Car===Class===Bluepeint/Entity
+   s,m,b,t===original  object
+
+  Blueprint
+  Bike-----Sachya--Design
+
+-public class Car {
+    // Fields (properties)
+    String color;
+    String model;
+    int year;
+
+    // Method (behavior)
+    void displayDetails() {
+        System.out.println("Model: " + model);
+        System.out.println("Color: " + color); 
+        System.out.println("Year: " + year);
+    }
+}
+
+Fields: In this class, color, model, and year are fields that represent the properties of a car.
+
+Method: The displayDetails method defines a behavior that prints the car's details.
+
+
+
+    public class Main {
+    public static void main(String[] args) {
+        // Creating an object of the Car class
+        Car myCar = new Car();
+
+        // Assigning values to the object's fields
+        myCar.color = "Red";
+        myCar.model = "Toyota Corolla";
+        myCar.year = 2020;
+
+        // Calling the method to display the car's details
+        myCar.displayDetails();
+    }
+}
+OUTPUT
+-Model: Toyota Corolla
+Color: Red
+Year: 2020
+@@ What is Diffrence Between Class and Interface @@
+--------------------------------------------------------------------------------------------------------
+Feature	                     Class	                        Interface
+--------------------------------------------------------------------------------------------------------
+1.Purpose	          Blueprint for objects.	        Contract/blueprint for behavior.
+2.Inheritance	          Supports single inheritance.	        Supports multiple inheritance.
+3.Fields	          Instance and static variables allow   Only public static final constants.
+4.Methods          	  Concrete and abstract methods.        Abstract, default, and static methods.
+5.Access Modifiers	  All modifiers allowed.	        Methods are public by default.
+6.Instantiation	          Can be instantiated (unless abstract).Cannot be instantiated directly.
+7.Use Case	          Define object state and behavior.	Define a contract for classes.
+
+
+
+========================================================================================================================
+2)OBJECT:
+----------
+ -Object is a instance/element/part of class
+ -Object Required memory
+ -we can assign the class functionality-(variables,methods,blocks,constructor by using object)
+- An object is a unit of data that represents a real-world entity.
+  Objects are created from classes, which are templates for objects
+- Object are allowing developers to model real-world entities within their applications.
+
+-State (Fields/Attributes): These are variables that hold data specific to the object.
+ (Means variable as color,price,id,model,year)
+-Behavior (Methods): Functions that define the actions the object can perform.
+ (Means Method displayDetails(),engineSpeed(),start(),stop()).
+
+ How to create object-->
+syn:
+    ClassName refereancevariable=new Classname();
+
+//refereanceVariable=it will store address of obj/assign properties of obj
+//new-->new is a keyword responsible to assign memory to an obj
+-Object
+- Car----red,black,blue
+
+Class{
+   Car-----red,black,blue
+Car mycar=new Car(); 
+   myacar.colour(black)
+Car===Class
+mycar object
+colour====state/beheviours
+}
+
+
+
+Examples
+
+
+public class Car {
+    // Fields (attributes)
+    String color;
+    String model;
+    int year;
+
+    // Method (behavior)
+    void displayDetails() {
+        System.out.println("Model: " + model);
+        System.out.println("Color: " + color);
+        System.out.println("Year: " + year);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        // Creating an object of the Car class
+        Car myCar = new Car();
+
+        // Setting the object's fields
+        myCar.color = "Red";
+        myCar.model = "Toyota Corolla";
+        myCar.year = 2020;
+
+        // Calling the object's method
+        myCar.displayDetails();
+    }
+}
+
+Model: Toyota Corolla
+Color: Red
+Year: 2020
+===============================================================================================================
+
+5)variable
+------------
+-A variable in Java is memory location that stores data values.
+-Variables are containers that can hold and modify data throughout a program.
+-Variables are declared with a data type, which determines the type of data it can store.
+-Variables can store data such as numbers, characters, strings, and more complex data structures.
+-Variables can be accessed, modified, and stored in memory.
+-Example:
+
+ 500 students
+ 100 Class1
+ 200 class2
+ 300 class3
+ int age=20;
+ int datatype age=variable 20=value
+ String name=sandy
+ String Datatype name=variable sandy=value assign
+ boolean=true/false
+
+TYPES OF VARIABLE:
+==================
+1)Global or Instance Variable
+---------------------------------------------------------------------
+-inside the class but outside the method
+-initialized with default value
+-loads on heap memory     
+-can not applied final
+-all access specifier can be applied to global variable
+-static keyword is also applied to GV
+-scope of GV is across the class and used anywhere
+  public class Person {
+    String name; // Instance variable
+    int age;     // Instance variable
+}
+
+
+2)Local Variable
+---------------------------------------
+-inside the method body
+-initialized with some variable
+-loads on stack
+-local variable can be final
+-static keyword can  not applied to LV
+-scope of LV is within the method or constructor or block.
+-Not initialized by default; must be initialized before use.
+-Example
+
+public void displayAge() {
+    int age = 30; // Local variable
+    System.out.println("Age: " + age)
+
+@@@ Diffrence Between Global(Instance) Variable and Local Variable:
+
+           Global(Instance)                        Local Variable
+
+1.Used Inside the class                        1.Used inside the method
+2.initialized with default value               2.not initialized with default value
+3.Global variable can not be final             3.local variable can be final
+4.static keyword can be applied                4.static keyword can not applied
+           
+
+3.Static Variables (Class Variables):
+
+- 
+-Declared with the static keyword within a class but outside any method, constructor, or block.
+-Initialized to default values if not explicitly initialized.
+
+-Examples
+
+public class Employee {
+    static int companyID = 12345; // Static variable (Same value for all variable but int instance variable given different value every time)
+    String name;                  // Instance variable
+}
+@@@ COMBINE EXAMPLE ON IT @@@
+
+pubPublic class Car {
+    // Instance/Global variables
+    String color;
+    String model;
+
+    // Static variable
+    static int numberOfCars;
+
+    // Constructor
+    public Car(String color, String model) {
+        this.color = color;
+        this.model = model;
+        numberOfCars++;
+    }
+
+    public void displayDetails() {
+        // Local variable
+        String details = "Model: " + model + ", Color: " + color;
+        System.out.println(details);
+    }
+
+    public static void main(String[] args) {
+        Car car1 = new Car("Red", "Toyota");
+        Car car2 = new Car("Blue", "Honda");
+
+        car1.displayDetails();
+        car2.displayDetails();
+
+        System.out.println("Total number of cars: " + Car.numberOfCars);
+    }
+}
+===========================================================================================================================
+===========================================================================================================================
+7)Method :(called function in C)
+---------
+-
+-Method is a block of code/set/group of code designed to perform a specific task. Methods promote code reusability
+ and modularity, allowing developers to write a piece of code once and use it multiple times throughout their programs.
+-the result of method is called return value & the datatype of value is called return type
+-syntax:
+      modifier returnType methodName(parameters) {
+                      // method body
+                     }
+-Example
+
+ public class Calculator {
+
+    // Method to add two numbers
+    public int add(int a, int b) {
+        int sum = a + b;
+        return sum;
+    }
+
+    // Method to display a welcome message
+    public void displayMessage() {
+        System.out.println("Welcome to the Calculator Program!");
+    }
+
+    public static void main(String[] args) {
+        Calculator calc = new Calculator();
+
+        // Calling the displayMessage method
+        calc.displayMessage();
+
+        // Calling the add method and storing the result
+        int result = calc.add(5, 3);
+        System.out.println("The sum is: " + result);
+    }
+}
+
+Types of Methods:
+
+A)Instance Methods://heap jvm gc
+-Belong to an instance of a class. To invoke these methods, 
+ you need to create an object of the class.
+
+B)Static Methods: //stack jvm gc
+-Belong to the class itself rather than any particular object. 
+-They can be called without creating an instance of the class.
+
+-Example:
+
+public class MathUtils {
+
+    // Static method to find the square of a number
+    public static int square(int num) {
+        return num * num;
+    }
+
+    public static void main(String[] args) {
+        int result = MathUtils.square(4);
+        System.out.println("The square is: " + result);
+    }
+}
+
+
+Explanation:
+
+The square method is declared as static, so it can be called using the class name MathUtils without creating an instance.
+
+ Class Poly{
+ Return Ambhore(){
+ Mothepana
+ hushar
+}
+ Harshal(){
+Shauluncha
+avag;
+}
+
+}
+* Types of method:
+---------------------
+a)predefined                 b)userdefine
+  Java declare               max,min,div,mul,add,zaga,
+  print(),system.class
+,sort,scanner,nextInt
+I)static methods===call without creating an object
+II)non-static method===create object to call
+III)abstract method===no any method body without implimentation
+
+===================================================================================================================================================
+===================================================================================================================================================
+9)Heap and Stack
+
+Stack memory
+------------
+ Stores local variables and references to objects in the heap. 
+ Stack memory is used by only one thread of execution, and data 
+ saved on the stack can only be accessed by that thread. Stack memory
+ is short-lived and is managed in a LIFO (last in, first out) manner. 
+ Car mycar=new Car();
+-It mainly store local variable & referances variable,partial object
+  mycar.add();
+  mycar.sub();    stack         Heap
+  mycar.mul():     Car           mycar.add
+                    s1               mycar.sub
+                     s2             mycar.mul
+                                   suraj
+String s1="Suraj"
+String s2="Suraj"
+
+----Example
+
+class Example {
+    void methodA() {
+        int x = 10;  // Stored in stack
+        methodB();
+    }
+
+    void methodB() {
+        int y = 20;  // Stored in stack
+    }
+
+    public static void main(String[] args) {
+        Example obj = new Example();  // Reference stored in stack, object in heap
+        obj.methodA();
+    }
+}
+
+
+
+Heap memory
+-------------
+-Stores dynamic variables and is used by all parts of an application.
+-Heap memory is used for dynamic memory allocation, where blocks of 
+ memory are allocated and released in an arbitrary order. Objects stored 
+ in the heap are globally accessible and are visible to all threads. 
+-Heap memory is more complex to manage than stack memory because
+ it's used globally.
+-new keyword object are store in heap memory
+
+---Example
+
+class Student {
+    int id; // Stored in heap
+    String name; // Stored in heap
+
+    Student(int id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Student s1 = new Student(1, "John");  // Object stored in heap, reference in stack
+        Student s2 = new Student(2, "Alice"); // Another object in heap
+    }
+}
+
+
+
+Q.What is difference between stack and heap memory in java?
+
+Feature	             Stack Memory	        Heap Memory
+Stores	      Method calls, local variables	Objects, instance variables
+Speed	      Fast (LIFO – Last In, First Out)	Slower
+Size	               Small	                  Large
+Access	                Direct	                  Needs reference
+Lifetime	Cleared when method ends	Exists until garbage collected
+Thread Safety	Each thread has its own stack	Shared among threads
+=================================================================================
+=================================================================================================================================
+
+11)Constructor
+
+-Constructor is a special methods whose name is same as that of class name.
+-For each object constructor will be execute only once.
+-The Main perpose of constructor is to initialized the variable/object
+-The main perpose of constructor is to provide data the object means construct the value
+-Constructor is called automatically by the JVM at the time of object creation.
+-Constructor Don't Have any return type even void also.
+-Constructor is used for memory Management.
+-Constructor Called automatically when a new object is created.
+-Constructor is a block of code which is similar to method that is called when the instance (referance) of an object is created.
+-main difference between the method and constructor is that for one object constructor is
+ called once and method called multile time means it is resuability
+-A constructor in Java can not be abstract, final, static, or Synchronized.
+
+Example of constructor
+
+public class Car {
+    String color;
+    String model;
+
+    // No-argument constructor
+    public Car() {
+        color = "Red";
+        model = "Toyota";
+    }
+
+    // Parameterized constructor
+    public Car(String carColor, String carModel) {
+        color = carColor;
+        model = carModel;
+    }
+
+    public void displayDetails() {
+        System.out.println("Model: " + model + ", Color: " + color);
+    }
+
+    public static void main(String[] args) {
+        // Using no-argument constructor
+        Car car1 = new Car();
+        car1.displayDetails();
+
+        // Using parameterized constructor
+        Car car2 = new Car("Blue", "Honda");
+        car2.displayDetails();
+    }
+}
+
+
+** Types of Constructors in Java
+--------------------------------
+
+1)Default Constructor:
+
+-A constructor that has no parameters is known as default constructor. A default constructor is invisible. 
+ And if we write a constructor with no arguments, the compiler does not create a default constructor. It is taken out. 
+ It is being overloaded and called a parameterized constructor.The default constructor changed into the parameterized constructor. 
+ But Parameterized constructor can’t change the default constructor.The default constructor can be implicit or explicit.
+
+
+// Default Constructor
+
+
+// Driver class
+class GFG {
+
+    // Default Constructor
+    GFG() { System.out.println("Default constructor"); }
+
+    // Driver function
+    public static void main(String[] args)
+    {
+        GFG hello = new GFG();
+    }
+}
+
+
+2)Parameterized Constructor
+
+ -A constructor that has parameters is known as parameterized constructor. 
+  If we want to initialize fields of the class with our own values,
+  then use a parameterized constructor.
+-Example
+
+// Java Program for Parameterized Constructor
+
+
+class Suraj{
+    // data members of the class.
+     String name;
+     int id;
+  
+    Suraj(String name, int id) {
+        this.name = name;
+        this.id = id;
+    }
+}
+
+class GFG 
+{
+    public static void main(String[] args)
+    {
+        // This would invoke the parameterized constructor.
+          Suraj sandy = new Suraj("Avinash", 68);
+          System.out.println("SurajName :" + suraj.name+" and SurajId:"+suraj.id);
+    }
+}
+
+
+3)Copy Constructor:
+-------------------
+-Copies values from another object
+-Unlike other constructors copy constructor is passed with another object which 
+ copies the data available from the passed object to the newly created object.
+
+class Car {
+    String brand;
+    
+    // Parameterized Constructor
+    Car(String b) {
+        brand = b;
+    }
+    
+    // Copy Constructor
+    Car(Car obj) {
+        this.brand = obj.brand;
+    }
+
+    void display() {
+        System.out.println("Brand: " + brand);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Car car1 = new Car("Ford");
+        Car car2 = new Car(car1);  // Copy constructor called
+        
+        car1.display();  // Output: Brand: Ford
+        car2.display();  // Output: Brand: Ford
+    }
+}
+................................................................
+Q.What is use of Constructor?
+
+-If you want to excute some code at the time object creation,then thats time we can write 
+ that code in constructor generally its for initialization of variable.
+-Initialize objects(referance Variable)
+-Create new objects( new keyword
+-Assign values to class variable
+
+Q. Why Constructor name is same as class name?
+
+-Every class object creating using the same 'new' keyword so it must have
+ information about the class to which must be create object so constructor 
+ name is same as a class name.
+-class Car {
+    // Constructor (Same Name as Class)
+    Car() {
+        System.out.println("Car object is created!");
+    }
+
+    public static void main(String[] args) {
+        Car myCar = new Car();  // Calls the constructor
+    }
+}
+
+
+Q.Why return type is not allowed for constructor?
+
+-Constructor is a internal part of initialization & instatiation process to initialize the
+ content of the constructor.
+-when constructor exist,the rumtime return a newly created instance so that reason constructor 
+ does not have any return type.
+-because it does not called directly by your code ,its called by the memory allocation and 
+ object initialization code in runtime.
+
+================================================================================================================================================
+=================================================================================================================================================
+12)Access Modifier
+------------------
+
+-The Access specifier used in java which is specify the accessibilty or scope of constructor
+ ,method and class
+-Also it is used to regulate access to class,methods and constructor its also known as access
+ modifier
+-when we want to change the access level of constructor,method and class that time we can applied
+ access specifier on it by using that we can control data or information to another class or method.
+ 
+** There are 4 types of access modifiers available in Java: 
+
+   Default – No keyword required
+   Private
+   Protected
+   Public
+
+A) Default
+-----------------
+
+-The access level of default modifier is only within the package ,it can not be access from the outside the package
+-Default modifier is can be applied to global variable,local variable,classes,methods,constructor,inner,outer classes
+-Default modifier is same as that of switch statement.
+
+// default access modifier 
+package p1; 
+
+// Class Suraj is having 
+// Default access modifier 
+class Suraj
+{ 
+    void display() 
+    { 
+        System.out.println("Hello World!"); 
+    } 
+} 
+
+// error while using class from different 
+// package with default modifier 
+package p2; 
+import p1.*;    // importing package p1
+
+// This class is having 
+// default access modifier 
+class SurajNew{ 
+    public static void main(String args[]) { 
+      
+        // Accessing class Geek from package p1 
+        Suraj sandy= new Suraj(); 
+
+        sandy.display(); 
+    } 
+} 
+
+B)Private 
+-----------
+
+-The access level of private modifier is access only within the class it does not access from outside the class.
+-private can not applied to class and local variable
+-private can be applied global variable,methods and inner body only.
+-private member can be accessd only within the bracket
+
+Example
+class Example {
+    private int data = 10; // Private variable
+
+    private void display() { // Private method
+        System.out.println("Data: " + data);
+    }
+}
+
+public class Test {
+    public static void main(String[] args) {
+        Example obj = new Example();
+        // obj.data = 20; // ? Not Allowed (Compile-time error)
+        // obj.display(); // ? Not Allowed (Compile-time error)
+    }
+}
+
+
+C)Protected
+------------
+
+-The access level of protected modifier is within the package and outside the package through the child class.
+-When there is a superclass and subclass then the access modifier is overriden with a protected or public.
+-Protected modifier is applied to global varible,inner classes,method,constructor.
+-protected modifier is not applied to local variable or outer classes.
+ // protected access modifier
+package p1;
+
+// Class A
+public class A {
+    protected void display() {
+        System.out.println("Welcome to our side");
+    }
+}
+
+// protected modifier
+package p2;
+
+// importing all classes 
+// in package p1
+import p1.*; 
+
+// Class B is subclass of A
+class B extends A {
+    public static void main(String args[]) {
+        B obj = new B();
+        obj.display();
+    }
+}
+ 
+D)Public
+--------
+
+-The access level of public modifier is used everywhere.
+-Public modifier is used in within the classes and outside the classes and within the package and ouside the package.
+
+
+Tables For Access Modifier:
+                                     Default            Private      Protected       Public
+ 
+    Same class                       Y                    Y             Y              Y
+    Same package subclass            Y                    N             Y              Y
+    Same package non-subclass        Y                    N             Y              Y
+   Different package subclass        N                    N             Y              Y
+   Different package non-subclass    N                    N             N              Y
+=========================================================================================================================
+=========================================================================================================================
+
+ 14)This and Super,Final,Transient keyword
+
+Q.Why to use the transient keyword?
+-The transient keyword can be used with the data members of a class in order to avoid their
+ serialization. For example, if a program accepts a user's login details and password. But
+ we don't want to store the original password in the file. Here, we can use transient keyword 
+ and when JVM reads the transient keyword it ignores the original value of the object and instead
+ stores the default value of the object.
+
+EXAMPLE
+import java.io.*;      
+public class Student implements Serializable{    
+ int id;    
+ String name;    
+ transient int age;//Now it will not be serialized    
+ public Student(int id, String name,int age) {    
+  this.id = id;    
+  this.name = name;    
+  this.age=age;    
+ }    
+}    
+class PersistExample{    
+ public static void main(String args[])throws Exception{    
+  Student s1 =new Student(211,"ravi",22);//creating object    
+  //writing object into file    
+  FileOutputStream f=new FileOutputStream("f.txt");    
+  ObjectOutputStream out=new ObjectOutputStream(f);    
+  out.writeObject(s1);    
+  out.flush();    
+  out.close();    
+  f.close();    
+  System.out.println("success");    
+ }    
+}    
+
+OUTPUT====211,ravi,0
+
+ATM----2113=====****
+
+ B) This Keyword
+=================
+-
+-This keyword represent the current class object
+-this keyword is used to refer current class instance member=instance variable/method
+-this keyword is used to differentiate local and instance variable.
+-we can use this keyword no.of time.
+-we can use this keyword anywhere in our program except static block/method
+// Program to illustrate this keyword 
+// is used to refer current class
+package ThisAndSuper;
+
+public class Demo {
+	
+	int id;
+	String name;
+	
+	Demo(int id,String name)
+	{
+		this.id=id;
+		this.name=name;
+		this.m1();	
+	}
+	
+	static {
+		
+		//this.m1(); not allowed static block
+	}
+	static void show()
+	{
+	//	this.m1(); not allowed static method
+	}
+	
+	void m1()
+	{
+		System.out.println("id:"+ id);
+		System.out.println("name:"+ name);
+	}
+	
+	public static void main(String[] args) {
+		Demo dd= new Demo(101,"Suraj");	
+	} 
+}
+C)Super Keyword
+================
+-super is a keyword is used to refer parent class instance memeber(instance variable/method)
+-we can use super keyword anywhere except static content
+-it is used to differentiate between instance variable of current class and 
+ instance variable of parent class. 
+--we can use super keyword anywhere in our program except static block/method
+
+-// Program to illustrate super keyword
+// refers super-class instance
+
+class Parent {
+    // instance variable
+    int a = 10;
+
+    // static variable
+    static int b = 20;
+}
+
+class Base extends Parent {
+    void rr()
+    {
+        // referring parent class(i.e, class Parent)
+        // instance variable(i.e, a)
+        System.out.println(super.a);
+
+        // referring parent class(i.e, class Parent)
+        // static variable(i.e, b)
+        System.out.println(super.b);
+    }
+
+    public static void main(String[] args)
+    {
+        // Uncomment this and see here you get
+        // Compile Time Error since cannot use 'super'
+        // in static context.
+        // super.a = 700;
+        new Base().rr();
+    }
+}
+output===a=10
+      ===b=20
+
+=========================================================================================================================================
+=========================================================================================================================================
+15)Static
+-Static is a keyword used for memory management
+-Static means single copy storage for variable,method,inner class and block
+-Static members belongs to class rather than instance of class.
+
+a)Static variable
+-static variable is used to common property of object of class
+-static variable can be access by using class name and by using object also
+
+Class A{ int a=10
+          static int b=20}====memory int b=20
+                              A.b===20;
+
+A.a (A is class a is referance variable)
+
+A a=new A();
+a.add();
+-Static variable get loaded into the memory at the time of class loading.
+
+b)Static Method
+================
+
+-If you apply static keywords with the any method it will be trated as a static method.
+-The main advantages of static method is that we can call without creating an object.
+-Static members belongs to class rather than object of class.
+-Static method also loaded into the memory before object creation
+
+syntax
+
+Access_modifier static void methodName()
+{ 
+     // Method body.
+} 
+
+className.methodName(); 
+
+c)Static block
+================
+
+-Static block is used to initialized the static variable of a class.
+-Static block always get excuted first because they get store into memory at the time of class loading or
+ before object creation.
+-Static block is excuted only one when the class loaded into memory.
+-We can not access non static block in static block.
+-we can not access non static varible,method in static block.
+-Outerclasses can not be declared as a static
+-Local variable can not be static'
+-Constructor can not be static
+
+class GFG {
+
+      static int a=10;//static variable
+        // Constructor of this class
+        GFG() {}
+        
+        // Method of this class
+        public static void print() { } //static method
+        
+        static{} //static block
+
+        public static void main(String[] args) {
+
+                // Calling of method inside main()
+                GFG geeks = new GFG();
+
+                // Calling of constructor inside main()
+                new GFG();
+
+                // Calling of static block
+                // Nothing to do here as it is called
+                // automatically as class is loaded in memory
+
+        }
+}
+======================================================================================================================================================
+======================================================================================================================================================
+
+18)Garbage collection
+=====================
+
+-Garbage collection are used to remove the unwanted or unused object.
+-Those contain which are not in used it remove by using garbage collection.
+-In java we can allocate memory by using new keyword/operator we don't have 
+ any process of cleanning memory in java.
+-In java atomatic memory cleaning process was done by the developer that concept 
+ are call as GC
+-JVM is responsible for detecting the unused object time to time.
+-GC is a thread which is responsible for cleaning the memory of unused object.
+
+Internal Work of GC
+----------------------
+
+   a)Detecting the unused object
+   b)prepare the list of unused object
+   c)when the memory shortage problem is detected then jvm do the following.
+    *Call runFinalization() method
+    *system.runFinalization();
+    *Runtime.runFinalization();
+    call gc()method;
+     system.gc();//500 gb//300  jvm
+
+     Delect===>List===>memory storage==system====>run====gc();===finalize(add);
+
+     runtime.gc();//
+finally method will always be excuted before gc();
+
+##The advantages of Garbage Collection in Java are:
+-It makes java memory-efficient because the garbage collector removes the unreferenced objects
+ from heap memory.
+-It is automatically done by the garbage collector(a part of JVM), so we don’t need extra effort.
+
+
+-public static void main
+  Calculator cal= new Calculator();
+    cal.add(20+10);//30
+    cal.sub(20-10);//10 jvm=======gc
+    {
+add(){}
+sub(){}
+Mul(){}
+
+    }
+===================================================================================================
+===================================================================================================
+
+17)Exception Handling
+======================
+
+-Exception is an unwanted/unexpected event that distrub the normal flow of the the program is call
+ Exception.
+-Example
+ Cycle---->>puncture------>classes
+ (Normal   (distrub the
+ Flow)       flow)
+
+
+-The perpose of exception is that graceful termination of program.
+
+**Exception Handling*
+-----------------------
+-In exception handling we should have on alternate source through which we can handle the exception or
+-Defining alternate way to contineous rest of the program normally is nothing but the exception handling.
+-we can handle the exception by using the try catch block.
+
+1)TRY BLOCK:
+
+-The try block is only used for writting the risky code.
+     try{ writting risky code here}
+
+2)CATCH BLOCK:
+
+-By using the catch block we can handle the exception.
+-we can used multiple catch block in single try block but take care big exception class at end of excution.
+
+3)FINALLY BLOCK
+
+-The finally is block which is used when an important part of the code is need to be excuted.
+-It is always excuted wheather the exception is handle or not.
+-only one finally block is used for one try block.
+
+Example:
+     try{
+
+     //  writing risky code
+
+        }
+
+     catch(Arithmethic exception e){
+
+                //Handled the Exception
+
+ 
+                        }
+     
+      catch(Exception e){
+
+                //Handled the Exception
+
+ 
+                        }
+        finally{
+
+          //important code is write here
+
+               }
+
+##Types of Java Exceptions:
+  1. Checked Exception
+  2. Unchecked Exception
+  3. Error
+1.Checked Exception:
+---------------------
+-Checked exceptions are the exceptions that are checked at compile-time.
+-Checked exception is must be declared in basic try catch finally block.
+-Checked exceptions is in java extends the java.lang exception class.
+-Checked exceptions needs to handle by the collar(user).
+-Checked exceptions represnts a scenario with higher failure rate.
+-Example 
+-IOException----reading from file
+-SQLException---Aceessing database
+-ParseException---parsing a string into another data type
+-ClassNotFoundException----class is not found Class.forName()
+
+
+2. Unchecked Exceptions (Runtime Exceptions)
+----------------------------------------------
+-Unchecked exceptions, also known as runtime exceptions, are not checked at compile-time.
+-These exceptions usually occur due to programming errors, such as logic errors or incorrect 
+ assumptions in the code.
+-They do not need to be declared in the method signature using the throws keyword,
+ making it optional to handle them.
+-Unchecked exceptions is in java extends the java.lang Runtime exception class.
+-Unchecked exceptions needs to handle by the collar.
+-Unchecked exceptions is occure mostly due to programming mistake.
+-Example
+-NullPointerException---call a method on an object reference that is null.
+-ArrayIndexOutOfBoundsException---- try to access an array element with an invalid index.
+-ArithmeticException---because of Arithmatic such as division by zero.
+-IllegalArgumentException---method has been passed an illegal argument.
+
+3. Errors:
+---------
+-Errors are occure because of lack of system resorces.
+-Developer is not responsible for handling the Error
+-Error are not recoverable i.e programmer can be handle them to there level.
+-Example
+-OutOfMemoryErro--(JVM) cannot allocate enough memory for the application.
+-StackOverflowError--stack memory is exhausted due to excessive recursion.
+-NoClassDefFoundError--JVM cannot find the definition of a class that was available at compile-time.
+
+###THROW KEYWORD###
+
+-The Throw keyword declared an exception.It tell the user about the error and helps the user to create
+ an exception handling code from outset.
+-Throw keyword can not handled the exception but it declared the where is error occure and then programmer
+ (user) throw the exception to the jvm.
+-We can throw the checked and uncheched exception but throw is best for customize exception.
+-write any part after throw keyword does not compile it(unchangeble statement).
+-ex throw new Arithmethicexception();
+-The throw keyword is used to create and throw an exception manually.
+
+-### Example
+
+-public class ThrowExample {
+    public static void checkAge(int age) {
+        if (age < 18) {
+            throw new ArithmeticException("You must be 18 or older.");
+        } else {
+            System.out.println("You are eligible.");
+        }
+    }
+
+    public static void main(String[] args) {
+        checkAge(15); // This will throw an exception
+    }
+}
+
+
+###THROWS KEYWORD####
+
+-The throws key words are used to declared the exception.
+-It is better for the programmer to provide the exception handling code so that the normal flow the program
+ can be mantain.
+-Throws keyword used to declared the checked exception only if there is any unchecked exception such as 
+ NullPointerException,it is programmer fault that he is not checking the code before it being used.
+-The throws keyword is used when a method does not handle an exception but declares it so that the caller must handle it.
+
+-Ex---void savefile() throws filenotfoundException
+-Deligating the responsibility to coller then we get throws keywords
+
+--###Example
+
+-import java.io.*;
+
+public class ThrowsExample {
+    public static void readFile() throws IOException {
+        FileReader file = new FileReader("test.txt"); // Might cause FileNotFoundException
+        BufferedReader br = new BufferedReader(file);
+        System.out.println(br.readLine());
+    }
+
+    public static void main(String[] args) {
+        try {
+            readFile();
+        } catch (IOException e) {
+            System.out.println("File not found!");
+        }
+    }
+}
+
+
+3)Custom Exceptions in Java
+We can create our own exceptions by extending the Exception class.
+
+Example:
+class AgeException extends Exception {
+    public AgeException(String message) {
+        super(message);
+    }
+}
+
+public class CustomExceptionExample {
+    public static void checkAge(int age) throws AgeException {
+        if (age < 18) {
+            throw new AgeException("Access denied - You must be 18 or older.");
+        } else {
+            System.out.println("Access granted.");
+        }
+    }
+
+    public static void main(String[] args) {
+        try {
+            checkAge(15);
+        } catch (AgeException e) {
+            System.out.println("Exception: " + e.getMessage());
+        }
+    }
+}
+Exception: Access denied - You must be 18 or older.
+
+    -----------------------------------------------------------------------------------------------------------
+            Throw                                              |            Throws
+   -------------------------------------------------------------------------------------------------------------                                                            |
+  1)Throw is used inside the method or block                    1)Throws is used at a method signiture.
+   
+  2)We can throw only one exception at a time                   2)We can throw multiple exception at a time
+
+  3)Single class can be written in class                        3)Multiple classes can be written in class
+
+  4)After throw keyword we can not write any statement          4)After throws keyword we can write any statement 
+    it can get compile time error
+   
+  5)Throw is followed by an object                              5)Throws is followed by an class
+
+  6)Throw keyword is used to throw an exception object          6)Throws keyword is used to declared an exception
+   exceplicityly                                                  as well as by pass the collar.
+  
+    void m1(){                                                      void m1() throws AE{
+                                                                               
+              throw new AE():
+             }                                                                }
+                                                  
+========================================================================================================================
+========================================================================================================================
+
+19)Thread--
+===========
+
+-Every excuted program is called as thread.
+-It is a process that excute multiple task[thread]
+ at a same time or concurrently(parally).
+
+    Process                          Thread
+  (Multiprocessing)                 (Multhreading)
+  Google                             video
+  Youtube ----------------------->   Audio
+  Zoom                               add
+  Eclips                             chat
+                                     Likes
+
+*How to create thread in Java
+-------------------------------------------------------------------------------------------------------
+1)By Using Extending thread class                     1)By Using Implementimg runnable interface
+ class Multi extends Thread{                             class Multi3 implements Runnable{  
+ public void run(){                                      public void run(){  
+ System.out.println("thread is running...");             System.out.println("thread is running...");  
+ public static void main(String args[]){                                                        }  
+ Multi t1=new Multi(); 
+ t1.start();                                              public static void main(String args[]){  
+}
+}                                                         Multi3 m1=new Multi3();  
+                                                          Thread t1 =new Thread(m1);   // Using the constructor Thread(Runnable r)  
+                                                           t1.start();  
+                                                           }  
+----------------------------------------------------------------------------------------------------------                                                            
+#Multithreading:
+-----------------
+-Multithreading is the process to execute multiple thread at a time without dependency thread
+ of other thread is called multithreading.
+-Multithreading is used in software,games,animation
+-Multithreading is best suitable at programming level.
+       
+User                                   main()
+
+Raju                                 Withdrawal() t1-jvm (3031 address)
+
+Sanju                                Deposite()   t2-jvm   (3032 address)
+
+Manju                               Balance Ckeck() t3-jvm (3033 Address)
+
+
+##Multiprocessing:
+------------------
+-Multiprocessing uses multiple CPUs to run many processes at a time.
+-when one system is connected to multiple process in order to complete the task.
+-It is best suitable at system level or os level.
+
+
+Methods used in Thread
+----------------------
+getName()-----Obtain a thread name
+getPriority()----Obtain a thread priority
+run()  ------Entry point for a thread
+sleep()------Suspend a thread for a point of time
+start----start a thread by calling its run method
+
+
+-Method  	 Category	           Description
+start() 	  Lifecycle	       Starts the thread execution.
+run()	           Lifecycle	       Defines the task for the thread.
+sleep(ms)	   Lifecycle	       Pauses the thread execution. t1---Pause t2
+join()	           Lifecycle	       Waits for the thread to finish. t1---wait  t2
+interrupt()	   Lifecycle	       Interrupts a sleeping thread.
+setPriority(int)    Priority	        Changes the thread priority.
+synchronized	   Synchronization	Locks a method/block for one thread.
+wait()	           Synchronization	Makes a thread wait until notify().
+notify()	   Synchronization	Wakes up one waiting thread.
+notifyAll()	   Synchronization	Wakes up all waiting threads.
+setDaemon(true)	   Daemon	        Marks a thread as a background task.
+isDaemon()	   Daemon	       Checks if a thread is a daemon thread.
+ThreadGroup	  Thread Group	       Manages multiple threads together.
+------------------------------------------------------------------------------------------
+    Multiprocessing                                Multithreading         
+-------------------------------------------------------------------------------------------  
+1)Excuting multiple program or processes        1)Excuting multiple thread in a single time
+ concurrently is called Multiprocessing           (program) are called Multithreading.
+2)Multiple program running concurrently         2)Different thread running concurrently may
+ may occupy different memory spaces.              occupy single memory space.
+3)Contex switching between process is            3)Contex switching between thread is easy and  
+ Expensive.                                         not expensive.
+4)Data sharing between program is expensive      4)Data sharing thread is easy and cheap.
+5)Multiprocessing excutes many processes         5))Multithreading excutes many threads processes         
+  simulteneously.                                   simulteneously.
+6)Multiprocessing creates separate address       6) Multithreading uses a single address space       
+ space for each process.                           for all thread.
+7) Multiprocessing uses two or more CPUs         7)Multithreading uses a single process with multiple
+   to increse computing power.                     code segment to increse computing power.
+ 
+#Dead Lock:
+----------------
+-Deadlock in Java is a part of multithreading. Deadlock can occur in a situation when a thread 
+is waiting for an object lock, that is acquired by another thread and second thread is waiting 
+for an object lock that is acquired by first thread. Since, both threads are waiting for each 
+other to release the lock, the condition is called deadlock.
+t1-----t2-----t3------t4-----t5
+ 
+----------------------------------------------------------------
+How does synchronization work in Java? Explain the
+concepts of synchronized methods and blocks.
+  Synchronization in Java is a mechanism that allows multiple threads to access shared resources safely.
+   When a thread is synchronized on a resource, it is the only thread that can accessthat resource.
+   This prevents race conditions, which are situations where two or more threads are trying to access the same resource at the same time.
+
+    There are two ways to synchronize in Java:
+       1.Using synchronized methods
+       2.Using synchronized blocks
+
+1.Synchronized methods:
+----------------------
+A synchronized method is a method that can only be executed by
+ one thread at a time. To declare a method as synchronized, you
+ need to use the synchronized keyword.
+
+2.Synchronized blocks
+------------------------
+ A synchronized block is a block of code that can only be executed
+ by one thread at a time. To declare a block of code as
+ synchronized, you need to use the synchronized keyword and
+ specify the object that the block is synchronized on.
+
+=============================
+
+
+
+

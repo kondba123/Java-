@@ -1,0 +1,798 @@
++Oops Concept:
+-------------------------
+-Main Pillars Of OOPs
+1)Polymorphism
+---------------------
+
+-Polymorphism means different behaviours at different time by same entity is called as polymorphism.
+-polymorphism means which have single object having the different behaviours are called polymorphism.
+-polymorphism in a java is an object ability to take an various form.
+-Polymorphism is achived in two ways as a method overloading and method  overriding.
+-Is the process of providing multiple implementation to the method to perform operation on the basis of parameter type
+Examples:
+        Water---->Liquid,Solid,Gas.
+        Shapes--->Tringle,Circle,square
+        Sound---->Barking,Roarks
+
+1) Method Overloading(Compile time Error): handle=compiler
+-------------------------------------------
+-Method Overloading means a class having multiple methods with the same name but the different argument
+ (Parameter) are called Method Overloading(Compile time Error).
+-There is only one class.
+-Method name should be same
+-arguments(Parameter) are different
+-There is no need of superclass and subclass
+-Return type can be anything
+-Access specifier can be anything
+-Exception throws can be anything
+-Mehod overloading can not be change any bussiness logic but just for incresing readability of code
+ and maintanability.
+
+Example
+
+  // Method overloading By using
+// Different Types of Arguments 
+
+class Helper {
+
+    // Method with 2 integer parameters
+    static int Multiply(int a, int b)
+    {
+        // Returns product of integer numbers
+        return a * b;
+    }
+
+    // Method 2
+    // With same name but with 2 double parameters
+    static double Multiply(double a, double b)
+    {
+        // Returns product of double numbers
+        return a * b;
+    }
+     //method 3
+    //with the same name but different arguments
+    static int multiply(int a, int a,int c)
+}
+
+
+// Main class
+class Suraj
+{
+    // Main driver method
+    public static void main(String[] args) {
+      
+        // Calling method by passing
+        // input as in arguments
+        System.out.println(Helper.Multiply(2, 4));
+        System.out.println(Helper.Multiply(5.5, 6.3));
+    }
+}
+
+
+2)Method Overriding(Runtime Polymorphism):handle=JVM
+------------------------------------------
+-Method overriding means having method and arguments are same are called method overriding.
+-Here multiple classes used and one class can extends to another class.
+-method name and arguments are same
+-Return type should be same
+-There is need of superclass and subclass.
+-In method overriding we should extends that class and override method in child class.
+-There is a inheritance(IS-A relationship).
+-We can overide only instance method
+-Example
+   // Superclass Animal  
+class Animal {  
+    // Method to be overridden in subclass  
+    public void makeSound() {  
+        System.out.println("Animal makes a sound"); // Prints a generic animal sound message  
+    }  
+}  
+// Subclass Dog that extends Animal  
+class Dog extends Animal {  
+    // Overriding the makeSound method in the superclass  
+    @Override  
+    public void makeSound() {  
+        System.out.println("Dog barks"); // Prints a specific message indicating a dog barking  
+    }  
+}  
+// Main class to test method overriding  
+public class MethodOverriding {  
+    public static void main(String[] args) {  
+        Animal myAnimal = new Animal(); // Create an Animal object and assign it to a variable of type Animal  
+        Animal myDog = new Dog(); // Create a Dog object but reference it as an Animal type  
+        // Call makeSound method on both objects  
+        myAnimal.makeSound(); // Calls the makeSound method of the Animal class, prints "Animal makes a sound"  
+        myDog.makeSound(); // Calls the overridden makeSound method of the Dog class, prints "Dog barks"  
+    }  
+}  
+Output:
+Animal makes a sound
+Dog barks
+
+----------------------------------------------------------------------------------------------------------
+Method Overloading                                         Method Overriding
+1.methods overloading
+
+
+
+
+  1.Method overloading is used to                          1.Method overriding is used to provide the specific
+  increase the readability of the program.                   implementation of the method that is already provided
+  2)Method overloading is performed within class.          2.Method overriding occurs in two classes that have IS-A (inheritance) relationship.
+  3)In case of method overloading, parameter
+   must be different.                                      3.In case of method overriding, parameter must be same.
+4)Method overloading is the example of
+ compile time polymorphism.                                4.Method overriding is the example of run time polymorphism.
+5)In Java, method overloading cannot be performed by       5.Return type must be same or covariant in method overriding.
+changing return type of the method only. Return type 
+can be same or different in method overloading. But
+ you must have to change the parameter.
+
+6)It uses static binding.                                  6.It uses dynamic binding.
+7)It enhances code readability.                            7.It provides specific implementation of the method that is provided by the parent class.
+8)If any error occurs, can be caught at compile-time.      8.If any error occurs, can be caught at run-time.
+9)It is applicable to both private and final methods.      9.It is not applicable to private and final methods.
+10)It is called early binding.                            10.t is called late binding.
+11)Static method can be overloaded.                       11.Static method cannot be overridden.
+12)Implemented in single class.                           12.Implemented in two classes.                               
+=========================================================================================================================================================
+=========================================================================================================================================================
+2)Abstraction:(Code Security)
+---------------
+-Abstraction is the process of hiding the implementation details from user and exposing(Showing) only 
+ required things are called Abstraction.
+-Another way, it shows only essential things to the user and hides the internal details,
+
+-Example 1: sending SMS where we type the text and send the message. We do not know the
+ internal processing about the message delivery.
+-Abstraction can be achived by using Abstract class and Interface.
+-Example 2: ATM Machine
+ What the user sees: Insert card, enter PIN, select transaction type, withdraw cash.
+ Hidden details: How the ATM communicates with the bank server, authenticates the user, and dispenses cash.
+-Example 3: Vehicle
+ What the user sees: Start the vehicle, accelerate, apply brakes.
+ Hidden details: How the engine works, fuel injection, braking system.
+
+  interface Vehicle {
+    void start();  // Abstract method
+    void stop();   // Abstract method
+}
+
+class Car implements Vehicle {
+    @Override
+    public void start() {
+        System.out.println("Car is starting with a key ignition.");
+    }
+
+    @Override
+    public void stop() {
+        System.out.println("Car is stopping using hydraulic brakes.");
+    }
+}
+
+class Bike implements Vehicle {
+    @Override
+    public void start() {
+        System.out.println("Bike is starting with a kick or button.");
+    }
+
+    @Override
+    public void stop() {
+        System.out.println("Bike is stopping using disc brakes.");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Vehicle car = new Car();
+        car.start();
+        car.stop();
+
+        Vehicle bike = new Bike();
+        bike.start();
+        bike.stop();
+    }
+}
+
+
+##Advantages##
+
+1)Security is provided due to hiding.
+2)Enhancement(means hiding internal process).
+3)Maintainability is provided
+4)Modulability(Adjustable) is also improved.
+
+**There are two types of Abstraction**
+1) Abstract Class:
+---------------------
+-An abstract class must be declared with an abstract keyword.
+-We can not create the object of Abstract class.
+-It can have instance variable,static variable,local variable,constructors and static methods also.
+-It can have abstract as well non-abstract method(instance method,static method)
+-It cannot be instantiated.
+-we can achieve 1% to 100% abstraction by using abstract class not 100% because having non abstract methods
+-we need to implement all abstract methods in child class
+-It can have final methods which will force the subclass not to change the body of the method.
+-Example
+
+  // Abstract class
+abstract class Animal {
+  // Abstract method (does not have a body)
+  public abstract void animalSound();
+  // Regular method
+  public void sleep() {
+    System.out.println("Zzz");
+  }
+}
+
+// Subclass (inherit from Animal)
+class Pig extends Animal {
+  public void animalSound() {
+    // The body of animalSound() is provided here
+    System.out.println("The pig says: wee wee");
+  }
+}
+
+class Main {
+  public static void main(String[] args) {
+    Pig myPig = new Pig(); // Create a Pig object
+    myPig.animalSound();
+    myPig.sleep();
+  }
+}
+---
+Abstract class:
+      is a restricted class that cannot be used to create objects 
+      (to access it, it must be inherited from another class).
+
+Abstract method:
+      can only be used in an abstract class, and it does not have a body.
+      The body is provided by the subclass (inherited from).
+
+Concrete methods: Methods with a body (can be used directly by subclasses).
+
+### Real Life Example of Abstract Class:
+   
+   // Abstract class
+abstract class Vehicle {
+    // Abstract method (no body, must be implemented by subclasses)
+    public abstract void start();
+
+    // Concrete method (has a body, can be reused by subclasses)
+    public void stop() {
+        System.out.println("Vehicle stopped.");
+    }
+}
+
+// Subclass 1: Car
+class Car extends Vehicle {
+    @Override
+    public void start() {
+        System.out.println("Car started with a key.");
+    }
+}
+
+// Subclass 2: Bike
+class Bike extends Vehicle {
+    @Override
+    public void start() {
+        System.out.println("Bike started with a kick.");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Vehicle car = new Car();
+        Vehicle bike = new Bike();
+
+        car.start(); // Output: Car started with a key.
+        car.stop();  // Output: Vehicle stopped.
+
+        bike.start(); // Output: Bike started with a kick.
+        bike.stop();  // Output: Vehicle stopped.
+    }
+}
+
+
+
+2) Interface:
+-------------------
+
+-The interface in Java is a mechanism to achieve abstraction. There can be only 
+ abstract methods in the Java interface, not method body. It is used to achieve 
+ abstraction and multiple inheritance in Java.
+-Java Interface also represents the IS-A relationship
+-interface dont have constructor.
+-We can not create the object of interface.  
+-It cannot be instantiated just like the abstract class.
+-we can have default and static methods in an interface.
+-we can have private methods in an interface.
+-By interface, we can support the functionality of multiple inheritance.
+-It can be used to achieve loose coupling.
+-Examples
+
+  // Interface
+  interface Animal {
+  public void animalSound(); // interface method (does not have a body)
+  public void sleep(); // interface method (does not have a body)
+  }
+
+ // Pig "implements" the Animal interface
+  class Pig implements Animal {
+  public void animalSound() {
+    // The body of animalSound() is provided here
+    System.out.println("The pig says: wee wee");
+  }
+  public void sleep() {
+    // The body of sleep() is provided here
+    System.out.println("Zzz");
+  }
+}
+
+class Main {
+  public static void main(String[] args) {
+    Pig myPig = new Pig();  // Create a Pig object
+    myPig.animalSound();
+    myPig.sleep();
+  }
+}
+
+3)Encapsulation ( Data Security)
+========================================================================
+-Hiding the data behind the method is called encapsulation
+-Encapsulation means binding of data into a single entity are called
+ encapsulation or wrapping of data into a single unit(Entity).
+-Encapsulation is a mechanism of wrapping the data(variable) and code 
+ is acting on that data in a single entity are called encapsulation.
+-Encapsulation is the addition of data hiding and abstraction.
+
+**Steps To achive Encapsulation:
+-----------------------------------
+a)Declare the variable of class as a private. means data hiding
+b)Provide public getter(View the data) and setter(set the data) method for getting & setting the 
+ data as to modify and view the variable value.
+c) use toString Mehod
+d)Use Constructor-as a parameterised & default constructor.
+
+ EX.
+    
+    Class Student{
+        
+         private int age;
+         private int roll;      VARIABLE
+         private string name;
+
+
+         read(){    }
+        write(){    }
+
+                  }
+
+public class Student{
+private data member
+private String name;
+getter method for name
+public String getName(){
+return name;
+}
+setter method for name
+public void setName(String name){
+this.name=name
+}
+}
+
+**Data Hiding:
+---------------
+-Data hinding is a technique of hiding internal object details
+ by using private we can hide the data.
+
+-In Encapsulation the variable of class will be hidden from the other
+ class and can be accessed only through the method of their current
+ class this concept are called Data hiding.
+
+EX.  
+    class Account
+{
+private int balance;// Data Hidding
+
+}
+public int getBalance()----|                 Balance Enquiry
+{                          |
+//validation               |
+return balance;            | Abstraction
+}                          |
+public int setBalance()    |
+{                          |                  Deposite 
+//validation               |
+return balance;            |                  Credit 
+                           |
+}  -------------------------                  Withdrawal     
+default()
+{
+ //Default constructor
+}
+public void m1(int a)
+{
+ //parameterised constructor
+}
+toString()
+{
+}
+   }
+
+
+**Advantages:
+-----------------
+1)Securuty is privided
+2)Enhancement(means hiding the backgrounds process details)
+3)Maintanability(Reduce time)
+4)Mutability
+
+**Disadvantages:
+--------------------
+1)Reduced the time (But security is provided)
+
+Q.What is the difference between abstraction and encapsulation?
+ANS : Abstraction hides(code security) the implementation details whereas encapsulation(data security)  wraps code and data into a
+      single unit
+
+ @@Important Question:
+ Q.What is Benefits of Encapsulation?
+ 1.The main benefit of encapsulation is the ability to modify the implemented code without
+ breaking the others code who have implemented the code.
+ 3.It also provides us with maintainability, flexibility, and extensibility to our code.
+ 4.The fields of a class can be made read-only or write-only.
+ 5.A class can have total control over what is stored in its fields.
+
+Q.What is the difference between Abstraction and Encapsulation?
+Or, how abstraction is different from encapsulation in Java?
+ a) Abstraction solves the problem at the design level whereas encapsulation solves
+ the problem at the implementation level.
+ b) Abstraction is implemented in Java using Interface and Abstract class whereas
+ encapsulation is implemented using private and protected access modifiers.
+ c) Abstraction is used to hide the unwanted data and giving relevant data whereas
+ encapsulation is used for hiding data and code in a single unit to prevent access from outside.
+ d) The real-time example of Abstraction is TV Remote Button whereas the real-time example of
+ Encapsulation is medical medicine.
+
+Q. What are getter and setter methods in Java?
+- In Java, setter method is a method that is used for updating the values of a variable.
+  This method is also known as mutator method.
+  Getter method is a method that is used to retrieve the value of a variable or return the 
+  value of the private member variable. This method is also known as an accessor method.
+
+Q. What is a Tightly encapsulated class in Java?
+- If each variable is declared as private in the class, it is called tightly encapsulated class
+  in Java. For tightly encapsulated class, we are not required to check whether class contains 
+  getter and setter method or not and whether these methods are declared as public or not.
+==========================================================================================================
+==========================================================================================================
+4)Inheritance:
+---------------
+-Inheritance means inheriting the properties of parent class to child class are called Inheritance
+-The Existing class is called as super class/base/parent class and new class is called as subclass
+ derived/child class.
+-By using the extend keyword we can achive the inheritance.
+-Meaning of extend keyword is to increse the functionality
+-We can not assign superclass to subclass.
+-Java does not support the multiple inheritance in a class but support the multiple inheritance in interface.
+-The inheritance represent the IS-A relationship also known as parent child relationship.
+-Example 
+        a) Dog IS-A Animal      b)Surgen IS-A Doctor
+        c) Car IS-A Vehicle     d) Programmer IS-A Employee
+- One class can EXTENDS single class.
+-We can assign subclass referance to superclass referance then it is called Dynamic Dispatch.
+
+***Advantages***
+ 1)Code Reusability
+ 2)It increses the features of class
+ 3)We can achive the polymorphism using inheritance(Overriding).
+
+
+-Example:
+  
+  // Parent class
+class Animal {
+    void eat() {
+        System.out.println("This animal eats food.");
+    }
+}
+
+// Child class
+class Dog extends Animal {
+    void bark() {
+        System.out.println("The dog barks.");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Dog dog = new Dog();
+        dog.eat(); // Inherited method
+        dog.bark(); // Method of Dog class
+    }
+}
+-Output
+      This animal eats food.
+      The dog barks.
+ 
+#####Types of Inheritance in Java ####
+
+1)Single Inheritance:
+2)Multilevel Inheritance:
+3)Hierarchical Inheritance
+4)Multiple Inheritance
+
+1)Single Inheritance:
+---------------------
+-One class can extend to another classs are called single inheritance.
+-Example
+
+ class Animal{  
+void eat(){System.out.println("eating...");}  
+}  
+class Dog extends Animal{  
+void bark(){System.out.println("barking...");}  
+}  
+class TestInheritance{  
+public static void main(String args[]){  
+Dog d=new Dog();  
+d.bark();  
+d.eat();  
+}}  
+Output:
+barking...
+eating...
+
+
+2)Multilevel Inheritance:
+-------------------------------
+-Multilevel inheritance means having multiple classes in which one class can extends to another class
+ again that another class extends to other class this process is contineously going on as per requirement
+ are called multilevel inheritance.
+-In this one class can inherit from a derived class, hence derived class became base class for new class.
+
+-Example
+
+
+class Animal{  
+void eat(){System.out.println("eating...");}  
+}  
+class Dog extends Animal{  
+void bark(){System.out.println("barking...");}  
+}  
+class BabyDog extends Dog{  
+void weep(){System.out.println("weeping...");}  
+}  
+class TestInheritance2{  
+public static void main(String args[]){  
+BabyDog d=new BabyDog();  
+d.weep();  
+d.bark();  
+d.eat();  
+}}  
+Output:
+weeping...
+barking...
+eating... 
+
+3)Hierarchical Inheritance:
+----------------------------
+-When two or more classes inherits a single class, it is known as hierarchical inheritance.
+-It is supported in java because one class at top and then some child classes at bottom.
+
+-Example:
+
+class Animal{  
+void eat(){System.out.println("eating...");}  
+}  
+class Dog extends Animal{  
+void bark(){System.out.println("barking...");}  
+}  
+class Cat extends Animal{  
+void meow(){System.out.println("meowing...");}  
+}  
+class TestInheritance3{  
+public static void main(String args[]){  
+Cat c=new Cat();  
+c.meow();  
+c.eat();  
+//c.bark();//C.T.Error  
+}}  
+Output:
+
+meowing...
+eating...
+
+
+4)Multiple Inheritance:
+----------------------------
+-Multiple inheritance is not supported in java because consider class A and Class B and both are extends
+ to class c have a some method show(),Now compiler can not decide which show() method is inherite so to avoid 
+ this situation(Ambigity).
+-Example:
+ class A{
+  show();
+
+
+} 
+class B{
+  show();
+
+
+}
+class C{
+  show();
+
+
+}
+
+main();
+C c-new C():
+c.show();
+
+5) Hybrid Inheritance:
+--------------------------
+-It is not supported in java because it consist of multiple inheritance.
+
+
+Important Questions 
+Q1. Why do we need to use inheritance?
+1.We can reuse the code from the base class.
+2.Using inheritance, we can increase features of class or method by overriding.
+3.Inheritance is used to use the existing features of class.
+4.It is used to achieve runtime polymorphism i.e method overriding.
+
+Q.2 How is Inheritance implemented/achieved in Java?
+-extends: extends is a keyword that is used for developing the inheritance between two classes and two interfaces.
+-implements: implements keyword is used for developing the inheritance between a class and interface.
+
+Q.3 Can a class extend itself?
+Ans: No, a class cannot extend itself.
+
+Q3. Can we assign superclass to subclass?
+Ans: No.
+Q.4 Can a class extend more than one class?
+Ans: No, one class can extend only a single class.
+Q.5 Can we extend (inherit) final class?
+Ans: No, a class declared with final keyword cannot be inherited.
+
+====================================================================================================
+******* PROJECT ON HOLE OOPS CONCEPT *****
+
+
+We will create a Bank System with two types of accounts.
+BankAccount ? General account (Encapsulation & Abstraction).
+SavingsAccount ? Special account with interest (Inheritance).
+Polymorphism ? Using the same BankAccount reference for different types of accounts.
+
+Step 1: Create a General Bank Account Class
+------------------------------------------
+BankAccount.java
+// Class to represent a general Bank Account
+public class BankAccount {
+    private String accountNumber;  // Account number (Encapsulation: Private)
+    private double balance;        // Balance (Encapsulation: Private)
+
+       // Constructor to initialize account
+        public BankAccount(String accountNumber, double balance) {
+        this.accountNumber = accountNumber;
+        this.balance = balance;
+    }
+
+    // Method to deposit money
+    public void deposit(double amount) {
+        if (amount > 0) {
+            balance += amount;
+            System.out.println("Deposited: $" + amount);
+        } else {
+            System.out.println("Deposit amount must be positive!");
+        }
+    }
+
+    // Method to withdraw money
+    public void withdraw(double amount) {
+        if (amount > 0 && amount <= balance) {
+            balance -= amount;
+            System.out.println("Withdrawn: $" + amount);
+        } else {
+            System.out.println("Insufficient balance or invalid amount!");
+        }
+    }
+
+    // Method to check balance
+    public double getBalance() {
+        return balance;
+    }
+}
+Explanation
+
+    private String accountNumber; ? Private variable (Encapsulation).
+    public BankAccount(String accountNumber, double balance) ? Constructor to initialize the account.
+   deposit(double amount) ? Adds money to the balance.
+  withdraw(double amount) ? Removes money if balance is sufficient.
+  getBalance() ? Returns the current balance.
+
+ Step 2: Create a Savings Account Class (Inheritance)
+--------------------------------------------------------
+
+A Savings Account is a special type of Bank Account that earns interest.
+
+SavingsAccount.java
+
+// SavingsAccount class that extends BankAccount (Inheritance)
+public class SavingsAccount extends BankAccount {
+    private double interestRate; // Extra feature for savings accounts
+
+    // Constructor to initialize Savings Account
+    public SavingsAccount(String accountNumber, double balance, double interestRate) {
+        super(accountNumber, balance);  // Call parent class (BankAccount) constructor
+        this.interestRate = interestRate;
+    }
+
+    // Method to add interest to balance
+    public void addInterest() {
+        double interest = getBalance() * (interestRate / 100);
+        deposit(interest);
+        System.out.println("Interest added: $" + interest);
+    }
+}
+Explanation
+
+SavingsAccount extends BankAccount ? Inheritance (SavingsAccount is a type of BankAccount).
+super(accountNumber, balance); ? Calls BankAccount constructor.
+addInterest() ? Adds interest to the balance.
+
+Step 3: Main Class to Test Everything
+------------------------------------
+
+Main.java
+
+// Main class to test OOP concepts
+public class Main {
+    public static void main(String[] args) {
+        // Creating a normal Bank Account
+        BankAccount myAccount = new BankAccount("12345", 1000);
+        myAccount.deposit(500);
+        myAccount.withdraw(300);
+        System.out.println("Final Balance: $" + myAccount.getBalance());
+
+        System.out.println("----------------------------------");
+
+        // Creating a Savings Account
+        SavingsAccount mySavings = new SavingsAccount("67890", 2000, 5);
+        mySavings.deposit(1000);
+        mySavings.addInterest();
+        System.out.println("Final Savings Balance: $" + mySavings.getBalance());
+
+        System.out.println("----------------------------------");
+
+        // Demonstrating Polymorphism
+        BankAccount ref;  // Parent class reference
+        ref = mySavings;  // Refers to child class object (SavingsAccount)
+        System.out.println("Balance using polymorphism: $" + ref.getBalance());
+    }
+}
+Step 4: Expected Output
+---------------------------------
+
+Deposited: $500.0
+Withdrawn: $300.0
+Final Balance: $1200.0
+----------------------------------
+Deposited: $1000.0
+Interest added: $150.0
+Final Savings Balance: $3150.0
+----------------------------------
+Balance using polymorphism: $3150.0
+Final Summary
+? Encapsulation:
+Used private variables (balance, accountNumber) to hide data.
+Accessed via public methods (deposit(), withdraw(), getBalance()).
+? Abstraction:
+User only sees deposit and withdraw methods, but not how they work internally.
+? Inheritance:
+SavingsAccount inherits from BankAccount, so we reuse code.
+? Polymorphism:
+We can use BankAccount ref = new SavingsAccount(); to treat a savings account like a bank account.
+
